@@ -2,6 +2,11 @@ name: Mac release checks
 on:
   workflow_dispatch:
     inputs:
+      test_macos_15:
+        description: Test on macOS 15 instead of macOS 26 (test jobs only)
+        type: boolean
+        required: false
+        default: false
       notarize:
         description: Sign the pinned release with Developer ID and submit to Apple
         type: boolean
@@ -12,7 +17,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: mac-release-${{ github.ref }}
+  group: mac-release-${{ github.ref }}-${{ inputs.notarize && 'sign' || inputs.test_macos_15 && 'macos-15' || 'macos-26' }}
   cancel-in-progress: false
 
 jobs:
@@ -22,8 +27,10 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {os: macos-26, cpu: arm64}
-          - {os: macos-26-intel, cpu: x64}
+          - os: ${{ inputs.test_macos_15 && 'macos-15' || 'macos-26' }}
+            cpu: arm64
+          - os: ${{ inputs.test_macos_15 && 'macos-15-intel' || 'macos-26-intel' }}
+            cpu: x64
     runs-on: ${{ matrix.os }}
     timeout-minutes: 15
     steps:
