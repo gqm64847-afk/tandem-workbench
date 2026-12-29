@@ -2,6 +2,19 @@
 
 脚本固定使用 [Tandem 0.8.3 发布页](https://github.com/gqm64847-afk/tandem-workbench/releases/tag/v0.8.3) 的两份 Mac ZIP。首次运行时会下载所选架构的文件。已有 ZIP 可放在 `release/`，或通过 `--source` 指定所在目录。每次都按内置 SHA-256 核对。原 ZIP 保留不变。
 
+## 0.8.3 验证记录
+
+2026 年 12 月 29 日，GitHub 托管的 macOS 虚拟机下载了两份原始发布包。以下报告的 SHA-256 均与 GitHub Release 一致。测试覆盖应用签名校验、隐藏窗口启动、原生终端、草稿写入与读回、关闭回执。
+
+| 架构 | macOS | 运行记录 | 包摘要与结果 |
+| --- | --- | --- | --- |
+| Apple 芯片 | 15.8.3 | [通过](https://github.com/gqm64847-afk/tandem-workbench/actions/runs/52541098840/job/162558832865) | [查看报告](verification/0.8.3/macos-15-arm64.json) |
+| Intel | 15.8.3 | [通过](https://github.com/gqm64847-afk/tandem-workbench/actions/runs/52541098840/job/162558832597) | [查看报告](verification/0.8.3/macos-15-x64.json) |
+| Apple 芯片 | 26 | [未获分配运行器](https://github.com/gqm64847-afk/tandem-workbench/actions/runs/52541670850/job/162560830536) | 未启动测试 |
+| Intel | 26.7.3 | [通过](https://github.com/gqm64847-afk/tandem-workbench/actions/runs/52541670850/job/162560830980) | [查看报告](verification/0.8.3/macos-26-x64.json) |
+
+两份包仍使用临时签名，未获 Apple 公证。尚未在实体 Mac 上验证，也未测试从访达首次打开时 Gatekeeper 能否放行。
+
 ## 在实体 Mac 上验收
 
 在 macOS 13 或更高版本的图形桌面登录普通用户。需要 Xcode Command Line Tools 和 Python 3.9 以上版本。使用原生终端，避免 Rosetta。可以只下载 [mac_release.py](../portable/mac_release.py) 在单独的新目录里运行。以下命令从仓库根目录执行。单独下载脚本时，请在该目录运行并省去命令中的 `portable/`。

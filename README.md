@@ -16,7 +16,7 @@
 | Linux 桌面 | [x64](https://github.com/gqm64847-afk/tandem-workbench/releases/download/v0.8.3/Tandem-0.8.3-Linux-x64.tar.gz) · [ARM64](https://github.com/gqm64847-afk/tandem-workbench/releases/download/v0.8.3/Tandem-0.8.3-Linux-arm64.tar.gz) |
 | Windows x64 | [桌面版](https://github.com/gqm64847-afk/tandem-workbench/releases/download/v0.8.3/Tandem-0.8.3-Windows-x64.zip) · [网页启动器](https://github.com/gqm64847-afk/tandem-workbench/releases/download/v0.8.3/Tandem-Web-0.8.3-Windows-x64.zip) |
 
-所有包自带运行环境。Mac 版采用本地临时签名，未经 Apple 公证，系统可能阻止打开。Linux 版面向支持用户命名空间的 glibc 桌面系统。请先[查看安装说明](docs/guide.md)，再安装和登录所需的 Agent 客户端。
+所有包自带运行环境。Mac 版已通过[两种架构的云端启动测试](docs/mac-release.md)。当前采用本地临时签名，未经 Apple 公证，系统可能阻止打开。Linux 版面向支持用户命名空间的 glibc 桌面系统。请先[查看安装说明](docs/guide.md)，再安装和登录所需的 Agent 客户端。
 
 ## 从一次代码审查开始
 

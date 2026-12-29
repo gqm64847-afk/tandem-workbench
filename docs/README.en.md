@@ -16,7 +16,7 @@ The screenshot uses synthetic conversations, model names and quota values.
 | Desktop Linux | [x64](https://github.com/gqm64847-afk/tandem-workbench/releases/download/v0.8.3/Tandem-0.8.3-Linux-x64.tar.gz) · [ARM64](https://github.com/gqm64847-afk/tandem-workbench/releases/download/v0.8.3/Tandem-0.8.3-Linux-arm64.tar.gz) |
 | Windows x64 | [Desktop](https://github.com/gqm64847-afk/tandem-workbench/releases/download/v0.8.3/Tandem-0.8.3-Windows-x64.zip) · [Web launcher](https://github.com/gqm64847-afk/tandem-workbench/releases/download/v0.8.3/Tandem-Web-0.8.3-Windows-x64.zip) |
 
-The Mac app is ad hoc signed and has no Apple notarization. Your Mac may block the downloaded app. Extract the ZIP with Archive Utility and move Tandem.app to Applications. On desktop Linux, extract the tarball and run `./Tandem/Tandem` as a regular user. Keep Chromium sandboxing enabled. On macOS, use Command for the main shortcuts listed below.
+Both Mac ZIPs passed [desktop smoke tests on GitHub-hosted macOS runners](mac-release.md). Physical Mac testing is still pending. The Mac app is ad hoc signed and has no Apple notarization. Your Mac may block the downloaded app. Extract the ZIP with Archive Utility and move Tandem.app to Applications. On desktop Linux, extract the tarball and run `./Tandem/Tandem` as a regular user. Keep Chromium sandboxing enabled. On macOS, use Command for the main shortcuts listed below.
 
 ## Run locally
 

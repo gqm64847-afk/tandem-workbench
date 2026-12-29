@@ -1,0 +1,13 @@
+{
+  "completedAt": "2026-12-29T14:26:42.149097+00:00",
+  "cpu": "arm64",
+  "desktopSmoke": "passed",
+  "filename": "Tandem-0.8.3-macOS-arm64.zip",
+  "host": "GitHub Actions",
+  "macOS": "15.8.3",
+  "model": "VirtualMac2,1",
+  "notarizationChecked": false,
+  "sha256": "a9d246ce0cc29db5576f02726d3ba6b40f40dd810365d46e183504c2c22b6126",
+  "signature": "verified",
+  "version": "0.8.3"
+}
