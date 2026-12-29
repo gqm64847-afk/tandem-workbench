@@ -4,6 +4,8 @@
 
 ## macOS 与 Linux
 
+针对已发布的 Mac 包，请参阅[实体 Mac 验收、Developer ID 签名和 Apple 公证](mac-release.md)。
+
 在仓库根目录使用 Python 3.10 及以上、Node.js 26 和 npm。目标名可用 `darwin-arm64`、`darwin-x64`、`linux-arm64` 或 `linux-x64`。下面以 Apple 芯片 Mac 为例。
 
 ```sh

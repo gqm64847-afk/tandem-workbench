@@ -31,6 +31,10 @@ WebView*/
 *.pem
 *.key
 *.pfx
+*.p12
+*.p8
+*.keychain-db
+*.mobileprovision
 *.sqlite*
 *.db
 *.jsonl
