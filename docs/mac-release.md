@@ -46,7 +46,7 @@ python3 portable/mac_release.py verify --physical
 
 ## GitHub 托管测试与签名
 
-工作流模板位于 [portable/macos.yml](../portable/macos.yml)。具有工作流写入权限的维护者可将其放到 `.github/workflows/macos.yml`，提交到默认分支，在 Actions → Mac release checks 手动运行。默认只下载已发布的 ZIP，在两种架构的 [GitHub 托管虚拟机](https://docs.github.com/en/actions/reference/runners/github-hosted-runners) 上执行验收。报告标记为 GitHub Actions。
+打开 [Mac release checks](https://github.com/gqm64847-afk/tandem-workbench/actions/workflows/macos.yml)，选择 Run workflow 和 main 分支。可查阅[工作流配置](../.github/workflows/macos.yml)。默认只下载已发布的 ZIP，在两种架构的 [GitHub 托管虚拟机](https://docs.github.com/en/actions/reference/runners/github-hosted-runners) 上执行验收。报告标记为 GitHub Actions。
 
 若选择在 GitHub 签名，请先为 `macos-notarization` 环境限制允许部署的分支为 `main`，设置审核人，再通过仓库 Settings → Environments 添加以下环境机密。
 
