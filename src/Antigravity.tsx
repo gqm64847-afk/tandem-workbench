@@ -1,3 +1,4 @@
+import { macDesktop } from './desktop'
 import { useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import {
@@ -200,7 +201,7 @@ export function AntigravityDialog({ ws, chat, actions, close }: Props & { close:
         <button type="button" onClick={close}>
           取消
         </button>
-        <button type="button" className="primary" disabled={disabled} onClick={confirm} title="Ctrl + Enter">
+        <button type="button" className="primary" disabled={disabled} onClick={confirm} title={macDesktop?'⌘ + Enter':'Ctrl + Enter'}>
           <PaperPlaneTilt size={15} />
           {auth === 'login' ? '登录后继续' : scope === 'none' ? '新建并发送' : '续聊并发送'}
         </button>

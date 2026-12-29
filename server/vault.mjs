@@ -1,6 +1,6 @@
 import { randomBytes, createCipheriv, createDecipheriv } from 'node:crypto'
 import { spawn } from 'node:child_process'
-import { mkdir, readFile, writeFile, stat } from 'node:fs/promises'
+import { mkdir, readFile, writeFile, stat, lstat } from 'node:fs/promises'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { RequestError } from './request.mjs'
@@ -33,11 +33,49 @@ function dpapi(action, bytes) {
   })
 }
 
+// The portable desktop process can use the operating system credential store.
+// Without one, keep the per-vault key out of SQLite in an owner-only file.
+const keyFileMarker = Buffer.from('Tandem/private-file/v1')
+const wrappedMarker = Buffer.from('Tandem/os-store/v1:')
+let keyring
+export function configureKeyring(handler) {
+  keyring = handler
+}
+async function protectKey(action, bytes, directory) {
+  if (process.platform === 'win32') return dpapi(action, bytes)
+  const file = join(directory, 'vault.key')
+  if (action === 'unprotect') {
+    if (bytes.length === 32) return bytes // pre-existing Unix development builds
+    if (bytes.subarray(0, wrappedMarker.length).equals(wrappedMarker)) {
+      if (!keyring) throw new Error('System keyring required')
+      return keyring(action, bytes.subarray(wrappedMarker.length))
+    }
+    if (!bytes.equals(keyFileMarker)) throw new Error('Invalid key format')
+  } else {
+    if (keyring) return Buffer.concat([wrappedMarker, await keyring(action, bytes)])
+    try {
+      await writeFile(file, bytes, { flag: 'wx', mode: 0o600 })
+    } catch (e) {
+      if (e.code !== 'EEXIST') throw e
+    }
+  }
+  const meta = await lstat(file)
+  if (!meta.isFile() || (meta.mode & 0o077) !== 0 || meta.uid !== process.getuid() || meta.size !== 32)
+    throw new Error('Invalid private key file')
+  if (action === 'protect') return keyFileMarker
+  return readFile(file)
+}
+
 export function createVault(directory) {
   const file = join(directory, 'workspace.sqlite')
   let opening, db, key
   async function open() {
     await mkdir(directory, { recursive: true, mode: 0o700 })
+    if (process.platform !== 'win32') {
+      const dir = await lstat(directory)
+      if (!dir.isDirectory() || dir.uid !== process.getuid() || (dir.mode & 0o022) !== 0)
+        throw new Error('Invalid storage directory')
+    }
     const { DatabaseSync } = await import('node:sqlite')
     const store = new DatabaseSync(file)
     try {
@@ -47,13 +85,14 @@ export function createVault(directory) {
       const get = store.prepare('SELECT payload FROM objects WHERE id=?')
       const previous = get.get('master')
       let secret
-      if (previous) secret = await dpapi('unprotect', Buffer.from(previous.payload))
+      if (previous) secret = await protectKey('unprotect', Buffer.from(previous.payload), directory)
       else {
         if (store.prepare('SELECT 1 FROM objects LIMIT 1').get()) throw Error()
         secret = randomBytes(32)
-        const wrapped = await dpapi('protect', secret)
+        const wrapped = await protectKey('protect', secret, directory)
         const { changes } = store.prepare('INSERT OR IGNORE INTO objects VALUES (?,?)').run('master', wrapped)
-        if (!changes) secret = await dpapi('unprotect', Buffer.from(get.get('master').payload))
+        if (!changes || wrapped.equals(keyFileMarker))
+          secret = await protectKey('unprotect', Buffer.from(get.get('master').payload), directory)
       }
       if (secret.length !== 32) throw Error()
       key = secret
@@ -71,7 +110,7 @@ export function createVault(directory) {
     try {
       await opening
     } catch {
-      throw new RequestError('无法打开服务商加密存档。请检查 Windows 账户和本机存储权限。', 503)
+      throw new RequestError('无法打开服务商加密存档。请检查系统账户、密钥存储和本机目录权限。', 503)
     }
   }
   function decode(id, payload) {

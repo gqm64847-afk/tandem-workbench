@@ -150,7 +150,7 @@ async function codexCatalog(cli) {
       id: 0,
       method: 'initialize',
       params: {
-        clientInfo: { name: 'tandem', title: 'Tandem', version: '0.8.2' },
+        clientInfo: { name: 'tandem', title: 'Tandem', version: '0.8.3' },
       },
     }
     const page = (cursor) => ({

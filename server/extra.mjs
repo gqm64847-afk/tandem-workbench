@@ -1,3 +1,4 @@
+import { startUnixLogin } from './unix-login.mjs'
 import { acpPermissions } from './permission.mjs'
 import { agyFailure, validContinuation, needsContinuation } from './antigravity.mjs'
 import { execFile, spawn } from 'node:child_process'
@@ -39,7 +40,7 @@ export function extraCommand(agent) {
     if (!isAbsolute(dir)) continue
     const native = join(dir, windows ? agent + '.exe' : agent)
     if (installed(native)) return { file: native, prefix: [] }
-    if (agent === 'dsh') {
+    if (windows && agent === 'dsh') {
       const js = join(dir, 'node_modules', '@deepseek-ai', 'dsh', 'lib', 'bin.js')
       if (installed(js)) return { file: process.execPath, prefix: [js] }
     }
@@ -73,9 +74,10 @@ export async function extraStatus() {
 }
 
 export async function startExtraLogin(agent) {
-  if (agent !== 'agy' || !windows) throw new Error('此 Agent 不支持在工作台启动登录。')
+  if (agent !== 'agy') throw new Error('此 Agent 不支持在工作台启动登录。')
   const cli = extraCommand(agent)
   if (!cli) throw new Error('未找到 Antigravity CLI。')
+  if (!windows) return startUnixLogin(agent,cli.file)
   try {
     await run(
       join(system, 'WindowsPowerShell', 'v1.0', 'powershell.exe'),

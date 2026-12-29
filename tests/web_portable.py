@@ -12,7 +12,7 @@ from urllib.parse import urlsplit
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
-archive = ROOT / 'release' / 'Tandem-Web-0.8.2-Windows-x64.zip'
+archive = ROOT / 'release' / 'Tandem-Web-0.8.3-Windows-x64.zip'
 
 
 @contextmanager
@@ -70,10 +70,10 @@ if __name__=='__main__':
         home = Path(temp)/'独立工作区'
         home.mkdir()
         with zipfile.ZipFile(archive) as z:
-            assert all(item.filename.replace('\\','/').startswith('Tandem-Web-0.8.2/') and
+            assert all(item.filename.replace('\\','/').startswith('Tandem-Web-0.8.3/') and
                        '..' not in item.filename.replace('\\','/').split('/') for item in z.infolist())
             z.extractall(target)
-        folder = target/'Tandem-Web-0.8.2'
+        folder = target/'Tandem-Web-0.8.3'
         assert (folder/'TandemWeb.exe').exists()
         occupied.bind(('127.0.0.1',0))
         occupied.listen(1)

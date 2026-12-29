@@ -9,10 +9,12 @@ const host =
   window.location.origin.startsWith('http://127.0.0.1:') &&
   window.location.pathname === '/' &&
   /^\?launch=[\w-]{43}$/.test(window.location.search)
-    ? (window as Window & { chrome?: { webview?: WebView } }).chrome?.webview
+    ? ((window as Window & { tandemDesktop?: WebView }).tandemDesktop ??
+      (window as Window & { chrome?: { webview?: WebView } }).chrome?.webview)
     : undefined
 
 export const isDesktop = !!host
+export const macDesktop = typeof navigator !== 'undefined' && /Mac/.test(navigator.platform)
 const requests = new Map<string, (ok: boolean, value: string) => void>()
 const maxBytes = 4 * 1024 * 1024
 

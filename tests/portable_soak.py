@@ -18,7 +18,7 @@ from native_ui import ROOT, fixture
 
 
 def unpack(temp, web):
-    name = "Tandem-Web-0.8.2" if web else "Tandem-0.8.2"
+    name = "Tandem-Web-0.8.3" if web else "Tandem-0.8.3"
     archive = ROOT / 'release' / (name + '-Windows-x64.zip')
     checksum = Path(str(archive) + '.sha256').read_text('ascii').strip().split()[0]
     assert sha256(archive.read_bytes()).hexdigest() == checksum

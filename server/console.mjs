@@ -112,7 +112,7 @@ export function createConsoles({ context, command = consoleCommand }) {
       silent: true,
       windowsHide: true,
       execArgv: [],
-      env: childEnv(),
+      env: process.versions.electron ? { ...childEnv(), ELECTRON_RUN_AS_NODE: '1' } : childEnv(),
       detached: process.platform !== 'win32',
     })
     child.stderr.resume()

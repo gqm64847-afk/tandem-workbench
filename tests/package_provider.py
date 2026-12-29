@@ -19,7 +19,7 @@ from settings import service, ROOT
 @contextmanager
 def server(directory):
     web = '--web' in sys.argv
-    folder = ROOT / 'release' / ('Tandem-Web-0.8.2' if web else 'Tandem-0.8.2')
+    folder = ROOT / 'release' / ('Tandem-Web-0.8.3' if web else 'Tandem-0.8.3')
     if web and len(sys.argv) == 3:
         folder = Path(sys.argv[2]).resolve()
     env = {**os.environ, 'TANDEM_WINDOW_CHILD':'1', 'TANDEM_PORT':'0',

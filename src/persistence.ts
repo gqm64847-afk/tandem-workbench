@@ -186,7 +186,7 @@ export async function prepareDesktop(request: <T>(path: string, data: object) =>
     Object.assign(state, saved)
   } catch {
     readError = true
-    warning = '无法读取 Windows 加密存档。已保护原文件，本次更改仅保留在当前窗口。'
+    warning = '无法读取本机加密存档。已保护原文件，本次更改仅保留在当前窗口。'
     return
   }
   try {

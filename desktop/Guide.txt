@@ -1,4 +1,4 @@
-Tandem 0.8.2 · Windows x64
+Tandem 0.8.3 · Windows x64
 
 解压整个 Tandem 文件夹，双击 Tandem.exe。请保留相邻的 DLL、node.exe、dist、server 和 node_modules。
 需要 Edge WebView2 运行时。使用本机 Agent 时需安装对应命令行工具。自定义 API 连接可以单独使用。工作台不附带账号、API 密钥或其他应用的聊天记录。

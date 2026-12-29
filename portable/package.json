@@ -1,0 +1,8 @@
+{
+  "name": "tandem-workbench",
+  "productName": "Tandem",
+  "version": "0.8.3",
+  "main": "main.cjs",
+  "license": "MIT",
+  "private": true
+}

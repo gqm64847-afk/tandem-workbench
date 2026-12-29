@@ -1,4 +1,4 @@
-Tandem 网页版 0.8.2 · Windows x64
+Tandem 网页版 0.8.3 · Windows x64
 
 开始使用
 完整解压文件夹，双击 TandemWeb.exe。工作台会在默认浏览器中打开。

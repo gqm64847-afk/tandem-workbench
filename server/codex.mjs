@@ -235,7 +235,7 @@ export function codexProtocol(options, write, finish, compatible) {
       return stage
     },
     start() {
-      send(0, 'initialize', { clientInfo: { name: 'tandem', title: 'Tandem', version: '0.8.2' } })
+      send(0, 'initialize', { clientInfo: { name: 'tandem', title: 'Tandem', version: '0.8.3' } })
     },
     receive,
     cancel() {

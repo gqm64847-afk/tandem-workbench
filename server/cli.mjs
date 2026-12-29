@@ -47,6 +47,8 @@ export function available() {
 // Inherited parent thread identifiers must never decide where a message is sent.
 export function childEnv() {
   const env = { ...process.env }
+  delete env.ELECTRON_RUN_AS_NODE
+  delete env.TANDEM_DATA_HOME
   for (const key of Object.keys(env)) {
     if (
       /^(?:CODEX_(?:THREAD_ID|TURN_ID|SESSION_ID|TOOL_CALL_ID)|CLAUDE_CODE_SESSION_ID|CLAUDECODE|(?:GEMINI_CLI|OPENCODE|KIMI|COPILOT|AGY|DSH|MUSE)_SESSION_ID|TANDEM_(?:OPEN_MESSAGE|WINDOW_CHILD|WEB_CHILD|PORT))$/i.test(

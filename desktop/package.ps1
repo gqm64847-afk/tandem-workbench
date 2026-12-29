@@ -4,7 +4,7 @@ $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 $root = Split-Path $PSScriptRoot -Parent
-$version = '0.8.2'
+$version = '0.8.3'
 $name = if ($Web) { "Tandem-Web-$version" } else { "Tandem-$version" }
 $launcher = if ($Web) { 'TandemWeb' } else { 'Tandem' }
 $guide = if ($Web) { 'web\Guide.txt' } else { 'desktop\Guide.txt' }

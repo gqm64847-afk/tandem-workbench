@@ -1,3 +1,4 @@
+import { startUnixLogin } from './unix-login.mjs'
 import { execFile } from 'node:child_process'
 import { homedir } from 'node:os'
 import { join } from 'node:path'
@@ -32,7 +33,7 @@ async function codexProvider(cli) {
   const init = {
     id: 0,
     method: 'initialize',
-    params: { clientInfo: { name: 'tandem', title: 'Tandem', version: '0.8.2' } },
+    params: { clientInfo: { name: 'tandem', title: 'Tandem', version: '0.8.3' } },
   }
   await probe(cli, ['app-server', '--listen', 'stdio://'], init, (row, send) => {
     if (row?.id === 0 && !initialized) {
@@ -80,7 +81,7 @@ export async function startLogin(agent) {
   // executable and arguments, never a command supplied in a server response.
   const cli = agent === 'kimi' ? resolveAcp(agent) : resolveCli(agent)
   if (!cli) throw new Error('请先安装对应的 CLI。')
-  if (process.platform !== 'win32') throw new Error('请在终端使用原生 CLI 登录。')
+  if (process.platform !== 'win32') return startUnixLogin(agent,cli.file)
   const powershell = join(
     process.env.SystemRoot || 'C:\\Windows',
     'System32',

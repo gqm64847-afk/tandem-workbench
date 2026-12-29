@@ -19,7 +19,7 @@ export function codexCompactProtocol({ sessionId, cwd }, write, finish) {
   }
   return {
     start() {
-      send(0, 'initialize', { clientInfo: { name: 'tandem', title: 'Tandem', version: '0.8.2' } })
+      send(0, 'initialize', { clientInfo: { name: 'tandem', title: 'Tandem', version: '0.8.3' } })
     },
     receive(event) {
       if (!event || typeof event !== 'object') return

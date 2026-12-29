@@ -179,6 +179,15 @@ export function buildServer({ html, workbench, authStatus, startLogin, launchKey
           try {
             await startLogin(input.agent)
           } catch {
+            if (process.platform !== 'win32') {
+              const command = {
+                codex: 'codex login',
+                claude: 'claude auth login',
+                agy: 'agy login',
+                kimi: 'kimi acp --login',
+              }[input.agent]
+              throw new RequestError('无法打开登录窗口，请在系统终端运行 ' + command + '。')
+            }
             throw new RequestError('无法启动登录窗口，请检查本机 CLI 安装。')
           }
           checkedAt = 0

@@ -3,7 +3,7 @@ $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
 $root = Split-Path -Path $PSScriptRoot -Parent
 $desktop = Join-Path $root 'desktop'
-$target = Join-Path $root 'release\Tandem-Web-0.8.2'
+$target = Join-Path $root 'release\Tandem-Web-0.8.3'
 if ($Smoke) { $target = Join-Path $root ('.tmp\web-smoke-' + [guid]::NewGuid().ToString('N')) }
 $csc = Join-Path $env:SystemRoot 'Microsoft.NET\Framework64\v4.0.30319\csc.exe'
 $node = (Get-Command 'node.exe' -CommandType Application).Source

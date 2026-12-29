@@ -15,7 +15,7 @@ if (!(Test-Path -LiteralPath $nodeLicense)) { $nodeLicense = Join-Path (Split-Pa
 if (!(Test-Path -LiteralPath $nodeLicense)) { throw "No license for Node $nodeVersion in desktop/ or next to node.exe" }
 if ((& $node -p 'process.arch') -ne 'x64') { throw 'Building the x64 desktop package requires x64 Node.js.' }
 
-$target = Join-Path $root 'release\Tandem-0.8.2'
+$target = Join-Path $root 'release\Tandem-0.8.3'
 if ($Smoke) {
   $target = Join-Path $root ('.tmp\desktop-smoke-' + [guid]::NewGuid().ToString('N'))
 }

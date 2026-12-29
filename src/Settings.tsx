@@ -27,7 +27,7 @@ import {
   Clipboard,
   FolderOpen,
 } from '@phosphor-icons/react'
-import { isDesktop } from './desktop'
+import { isDesktop,macDesktop } from './desktop'
 import { webEdition, lockBrowser } from './browser'
 import { flushWebState } from './webState'
 import { names } from './data'
@@ -454,7 +454,7 @@ function Keys() {
         ))}
       </div>
       <p className="pref-help">
-        发送键和 /、$、@ 入口可在「对话与输入」中更改。部分系统快捷键由 Windows 优先处理。
+        发送键和 /、$、@ 入口可在「对话与输入」中更改。部分快捷键由操作系统优先处理。
       </p>
     </>
   )
@@ -517,7 +517,7 @@ function AttachmentLocation() {
             title={
               storage?.app
                 ? '使用本机应用目录下的独立临时文件夹'
-                : '此位置需支持本机独立文件夹的 Windows 版启动器'
+                : '此位置需要支持独立临时目录的桌面启动器'
             }
           >
             应用目录
@@ -595,7 +595,7 @@ function Privacy({ props }: { props: Props }) {
           {webEdition
             ? '网页草稿和偏好在这台电脑上加密保存，与桌面版分开。两端读取相同的本机 Agent 会话。'
             : isDesktop
-              ? '工作台偏好由当前 Windows 账户在本机保护。'
+              ? '工作台偏好和草稿保存在当前系统账户下，与网页版分开。'
               : ws.connected
                 ? '网页中的偏好保存在本机浏览器，草稿只保留到关闭页面。'
                 : '本地演示会话保存在此浏览器中。'}
@@ -777,7 +777,7 @@ export function Settings(props: Props) {
             </button>
           ))}
           <div className="pref-version">
-            <span>Tandem</span> {webEdition ? 'Web 0.8.2' : '0.8.2'}
+            <span>Tandem</span> {webEdition ? 'Web 0.8.3' : '0.8.3'}
           </div>
         </nav>
         <div className="pref-body" data-page={page} ref={body}>
@@ -912,7 +912,7 @@ export function Settings(props: Props) {
               {!ws.connected && (
                 <div className="pref-note">
                   <CheckCircle size={17} />
-                  <p>本地演示不会调用模型。打开 Windows 桌面版可使用本机命令行和自定义服务商。</p>
+                  <p>本地演示不会调用模型。打开桌面版可使用本机命令行和自定义服务商。</p>
                 </div>
               )}
             </>
@@ -958,7 +958,7 @@ export function Settings(props: Props) {
                     Enter
                   </button>
                   <button aria-pressed={sendKey === 'ctrl'} onClick={() => setSendKey('ctrl')}>
-                    Ctrl + Enter
+                    {macDesktop?'⌘ + Enter':'Ctrl + Enter'}
                   </button>
                 </div>
               </Row>

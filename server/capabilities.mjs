@@ -78,7 +78,7 @@ export async function codexOptions(cli, cwd, { refresh = false, tools = false } 
   const init = {
     id: 0,
     method: 'initialize',
-    params: { clientInfo: { name: 'tandem', title: 'Tandem', version: '0.8.2' } },
+    params: { clientInfo: { name: 'tandem', title: 'Tandem', version: '0.8.3' } },
   }
   await transport(
     cli,

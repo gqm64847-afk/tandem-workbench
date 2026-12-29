@@ -1,12 +1,22 @@
 # Tandem
 
-**一个窗口，多个编程 Agent。** 在 Windows 桌面或本机浏览器中并排使用 Codex、Claude Code、Antigravity 等工具。每一栏独立保留会话、草稿、模型和推理强度。
+**一个窗口，多个编程 Agent。** 在 macOS、Linux、Windows 桌面或本机浏览器中并排使用 Codex、Claude Code、Antigravity 等工具。每一栏独立保留会话、草稿、模型和推理强度。
 
 [English](docs/README.en.md) · [使用手册](docs/guide.md) · [构建与测试](docs/build.md) · [参与贡献](CONTRIBUTING.md) · [MIT 许可证](LICENSE)
 
 ![Tandem 分屏示例，左栏展示图片和文件，右栏展示 Markdown 表格和代码](docs/images/rich.png)
 
 *上图由合成会话生成。模型名称和剩余额度为演示数据。*
+
+## 下载
+
+| 系统 | 下载 0.8.3 |
+| --- | --- |
+| macOS 13 及以上 | [Apple 芯片](https://github.com/gqm64847-afk/tandem-workbench/releases/download/v0.8.3/Tandem-0.8.3-macOS-arm64.zip) · [Intel](https://github.com/gqm64847-afk/tandem-workbench/releases/download/v0.8.3/Tandem-0.8.3-macOS-x64.zip) |
+| Linux 桌面 | [x64](https://github.com/gqm64847-afk/tandem-workbench/releases/download/v0.8.3/Tandem-0.8.3-Linux-x64.tar.gz) · [ARM64](https://github.com/gqm64847-afk/tandem-workbench/releases/download/v0.8.3/Tandem-0.8.3-Linux-arm64.tar.gz) |
+| Windows x64 | [桌面版](https://github.com/gqm64847-afk/tandem-workbench/releases/download/v0.8.3/Tandem-0.8.3-Windows-x64.zip) · [网页启动器](https://github.com/gqm64847-afk/tandem-workbench/releases/download/v0.8.3/Tandem-Web-0.8.3-Windows-x64.zip) |
+
+所有包自带运行环境。Mac 版采用本地临时签名，未经 Apple 公证，系统可能阻止打开。Linux 版面向支持用户命名空间的 glibc 桌面系统。请先[查看安装说明](docs/guide.md)，再安装和登录所需的 Agent 客户端。
 
 ## 从一次代码审查开始
 
@@ -16,9 +26,9 @@
 
 两栏的历史独立同步。转交时只发送你确认的内容。另一个 Agent 的工具权限、附件和草稿不会随摘录传递。
 
-## 快速启动
+## 从源码启动网页版
 
-在 Windows x64 上安装 Node.js 26 和 npm。下面的命令从仓库根目录运行。
+安装 Node.js 26 和 npm 后，在仓库根目录运行以下命令。macOS 和 Linux 上将 `npm.cmd` 换成 `npm`。
 
 ```powershell
 npm.cmd ci
@@ -31,7 +41,7 @@ npm.cmd run web
 - **只体验界面**　运行 `npm.cmd run dev` 进入离线示例。示例不会调用模型。
 - **接入本机 Agent**　先安装并登录需要的命令行客户端，在「设置 → Agent 管理」查看识别结果。
 - **使用自定义服务商**　打开「设置 → 服务商」，选择兼容协议、地址和模型。该连接使用独立会话。
-- **构建 Windows 应用**　按照[构建说明](docs/build.md)生成桌面版或托盘启动器。仓库中只提供源码，构建产物位于 `release/`。
+- **构建桌面应用**　按照[构建说明](docs/build.md)生成桌面版或托盘启动器。仓库中只提供源码，构建产物位于 `release/`。
 
 ## 主要能力
 

@@ -35,6 +35,7 @@ process.on('message', (packet) => {
       const { file, args, cwd, cols, rows } = packet
       const env = { ...process.env, TERM: 'xterm-256color', COLORTERM: 'truecolor', TERM_PROGRAM: 'Tandem' }
       for (const k of Object.keys(env)) if (/^(TANDEM_|NODE_CHANNEL_|NODE_UNIQUE_ID$)/i.test(k)) delete env[k]
+      delete env.ELECTRON_RUN_AS_NODE
       delete env.GEMINI_CLI_SESSION_ID
       delete env.OPENCODE_SESSION_ID
       delete env.KIMI_SESSION_ID

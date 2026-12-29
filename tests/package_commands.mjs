@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url'
 import { join } from 'node:path'
 import assert from 'node:assert/strict'
 const release = new URL(
-  process.argv.includes('--web') ? '../release/Tandem-Web-0.8.2/' : '../release/Tandem-0.8.2/',
+  process.argv.includes('--web') ? '../release/Tandem-Web-0.8.3/' : '../release/Tandem-0.8.3/',
   import.meta.url,
 )
 const root = fileURLToPath(release)

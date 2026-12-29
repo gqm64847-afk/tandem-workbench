@@ -16,8 +16,8 @@ using Microsoft.Web.WebView2.WinForms;
 [assembly: AssemblyTitle("Tandem")]
 [assembly: AssemblyDescription("Tandem Agent 工作台")]
 [assembly: AssemblyProduct("Tandem")]
-[assembly: AssemblyVersion("0.8.2.0")]
-[assembly: AssemblyFileVersion("0.8.2.0")]
+[assembly: AssemblyVersion("0.8.3.0")]
+[assembly: AssemblyFileVersion("0.8.3.0")]
 
 namespace TandemDesktop
 {
@@ -64,7 +64,7 @@ namespace TandemDesktop
                 name = @"Local\Tandem.Test." + new DirectoryInfo(AppDomain.CurrentDomain.BaseDirectory).Name;
 #else
                 using (var user = WindowsIdentity.GetCurrent())
-                    name = @"Local\Tandem.Desktop.0.8.2." + user.User.Value;
+                    name = @"Local\Tandem.Desktop.0.8.3." + user.User.Value;
 #endif
                 using (var signal = new EventWaitHandle(false, EventResetMode.AutoReset, name, out first)) {
                     if (!first) { signal.Set(); return 0; }
@@ -102,7 +102,7 @@ namespace TandemDesktop
 
         Workbench()
         {
-            Text = "Tandem 0.8.2";
+            Text = "Tandem 0.8.3";
             Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath);
             BackColor = Color.FromArgb(11, 11, 11);
             AutoScaleMode = AutoScaleMode.None;

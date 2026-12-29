@@ -185,6 +185,7 @@ export function comboOf(e: Pick<KeyboardEvent, 'ctrlKey' | 'metaKey' | 'altKey' 
 }
 export function shortcutText(k: Command) {
   const labels: Record<string, string> = {
+    ...(typeof navigator !== 'undefined' && /Mac/.test(navigator.platform) ? {Ctrl:'⌘',Alt:'⌥', Shift:'⇧'} : {}),
     ArrowLeft: '←',
     ArrowRight: '→',
     ArrowUp: '↑',

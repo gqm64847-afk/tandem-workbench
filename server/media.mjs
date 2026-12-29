@@ -1,5 +1,5 @@
 import { spawn } from 'node:child_process'
-import { constants } from 'node:fs'
+import { constants, existsSync } from 'node:fs'
 import { lstat, open, realpath } from 'node:fs/promises'
 import path from 'node:path'
 import os from 'node:os'
@@ -215,7 +215,12 @@ function launch(file, mode) {
     : process.platform === 'darwin'
       ? ['/usr/bin/open', mode === 'reveal' ? ['-R', file] : mode === 'edit' ? ['-t', file] : [file]]
       : mode === 'edit'
-        ? ['/usr/bin/gedit', [file]]
+        ? [
+            ['gnome-text-editor', 'kate', 'xed', 'mousepad', 'pluma', 'gedit']
+              .map((name) => '/usr/bin/' + name)
+              .find(existsSync) || '/usr/bin/gedit',
+            [file],
+          ]
         : ['/usr/bin/xdg-open', [mode === 'reveal' ? path.dirname(file) : file]]
   return new Promise((resolve, reject) => {
     const child = spawn(app, args, { shell: false, detached: true, stdio: 'ignore' })

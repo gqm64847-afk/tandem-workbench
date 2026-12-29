@@ -38,6 +38,8 @@ const base = createRecords({
   codexHome: resolve(process.env.CODEX_HOME || join(homedir(), '.codex')),
   claudeHome: resolve(process.env.CLAUDE_CONFIG_DIR || join(homedir(), '.claude')),
 })
+const dataHome = process.env.TANDEM_DATA_HOME
+delete process.env.TANDEM_DATA_HOME
 const home = resolve(process.env.TANDEM_AGENT_HOME || homedir())
 const web = browser
   ? createBrowserHost({
@@ -104,7 +106,11 @@ function startAgent(args) {
 }
 const loadCatalog = (agent) => (extra(agent) || agent === 'muse' ? extraCatalog : mainCatalog)(agent)
 const integrations = await createIntegrations({
-  directory: process.env.TANDEM_AGENT_HOME ? join(home, '.tandem', 'providers-v1') : undefined,
+  directory: dataHome
+    ? join(dataHome, 'providers-v1')
+    : process.env.TANDEM_AGENT_HOME
+      ? join(home, '.tandem', 'providers-v1')
+      : undefined,
 })
 const workbench = createWorkbench({
   home,
@@ -139,6 +145,10 @@ server.once('error', (e) => {
 server.once('listening', () => {
   if (web) return web.listen(server.address().port, workbench, shutdown)
   const url = 'http://127.0.0.1:' + server.address().port + '/?launch=' + launchKey
+  if (process.send && process.env.TANDEM_WINDOW_CHILD === '1') {
+    process.send({ type: 'ready', url })
+    return
+  }
   if (!desktop) {
     console.log('Tandem ' + url)
     return
@@ -173,6 +183,13 @@ function shutdown() {
   void muse.close()
   server.close()
   if (web) process.stdin.pause()
+}
+if (process.send && process.env.TANDEM_WINDOW_CHILD === '1') {
+  process.once('disconnect', shutdown)
+  process.on('message', (msg) => {
+    if (msg?.type === 'exit') shutdown()
+    if (msg?.type === 'busy') process.send?.({ type: 'busy', value: workbench.busy() })
+  })
 }
 process.once('SIGINT', shutdown)
 process.once('SIGTERM', shutdown)

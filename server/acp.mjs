@@ -230,7 +230,7 @@ export async function runAcp({
     const hello = await rpc('initialize', {
       protocolVersion: 1,
       clientCapabilities: {},
-      clientInfo: { name: 'Tandem', version: '0.8.2' },
+      clientInfo: { name: 'Tandem', version: '0.8.3' },
     })
     if (hello.protocolVersion !== 1)
       throw agentError('VERSION', { message: '本机 Agent 的 ACP 版本暂不兼容。' })

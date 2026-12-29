@@ -2,11 +2,21 @@
 
 [中文](../README.md) · [Build instructions in Chinese](build.md) · [Contributing](../CONTRIBUTING.md) · [MIT license](../LICENSE)
 
-Tandem puts local coding agents in one Windows workspace. Open Codex on the left and Claude Code on the right, review a diff, then send a selected excerpt to another agent. Conversations, drafts, models and reasoning effort stay separate. The interface is in Simplified Chinese.
+Tandem puts local coding agents in one workspace on macOS, Linux or Windows. Open Codex on the left and Claude Code on the right, review a diff, then send a selected excerpt to another agent. Conversations, drafts, models and reasoning effort stay separate. The interface is in Simplified Chinese.
 
 ![Two independent conversations with image previews, file changes and code](images/rich.png)
 
 The screenshot uses synthetic conversations, model names and quota values.
+
+## Downloads
+
+| OS | Tandem 0.8.3 |
+| --- | --- |
+| macOS 13 or later | [Apple Silicon](https://github.com/gqm64847-afk/tandem-workbench/releases/download/v0.8.3/Tandem-0.8.3-macOS-arm64.zip) · [Intel](https://github.com/gqm64847-afk/tandem-workbench/releases/download/v0.8.3/Tandem-0.8.3-macOS-x64.zip) |
+| Desktop Linux | [x64](https://github.com/gqm64847-afk/tandem-workbench/releases/download/v0.8.3/Tandem-0.8.3-Linux-x64.tar.gz) · [ARM64](https://github.com/gqm64847-afk/tandem-workbench/releases/download/v0.8.3/Tandem-0.8.3-Linux-arm64.tar.gz) |
+| Windows x64 | [Desktop](https://github.com/gqm64847-afk/tandem-workbench/releases/download/v0.8.3/Tandem-0.8.3-Windows-x64.zip) · [Web launcher](https://github.com/gqm64847-afk/tandem-workbench/releases/download/v0.8.3/Tandem-Web-0.8.3-Windows-x64.zip) |
+
+The Mac app is ad hoc signed and has no Apple notarization. Your Mac may block the downloaded app. Extract the ZIP with Archive Utility and move Tandem.app to Applications. On desktop Linux, extract the tarball and run `./Tandem/Tandem` as a regular user. Keep Chromium sandboxing enabled. On macOS, use Command for the main shortcuts listed below.
 
 ## Run locally
 
@@ -33,6 +43,10 @@ Install and sign in to each command-line agent you want to use. Tandem can also 
 | Alt + 1 or Alt + 2 | Focus a pane |
 
 Drop files onto the intended pane. Use `/` to browse commands, `$` for skills and `@` to prepare a handoff. Review the recipients and selected text before sending. If a request loses its acknowledgement, check the synced conversation before retrying.
+
+## macOS and Linux builds
+
+Use Python 3.10+, Node.js 26 and npm. Run `npm ci --ignore-scripts` and `npm run build`. Build for your target with `python3 portable/build.py darwin-arm64`, `darwin-x64`, `linux-x64` or `linux-arm64`. Check the archive with `python3 tests/portable_archives.py` followed by the same target. On a matching desktop run the packaged executable with `--tandem-self-test` to exercise the native terminal, isolated renderer and draft round-trip. macOS builds use the system codesign tool on a Mac.
 
 ## Windows builds
 

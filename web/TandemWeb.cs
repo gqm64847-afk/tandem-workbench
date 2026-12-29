@@ -12,8 +12,8 @@ using System.Windows.Forms;
 [assembly: AssemblyTitle("Tandem Web")]
 [assembly: AssemblyDescription("Tandem 网页版 · 本机服务")]
 [assembly: AssemblyProduct("Tandem Web")]
-[assembly: AssemblyVersion("0.8.2.0")]
-[assembly: AssemblyFileVersion("0.8.2.0")]
+[assembly: AssemblyVersion("0.8.3.0")]
+[assembly: AssemblyFileVersion("0.8.3.0")]
 
 namespace TandemDesktop
 {
@@ -45,7 +45,7 @@ namespace TandemDesktop
                 eventName = @"Local\Tandem.Web.Test." + new DirectoryInfo(AppDomain.CurrentDomain.BaseDirectory).Name;
 #else
                 using (var user = WindowsIdentity.GetCurrent())
-                    eventName = @"Local\Tandem.Web.0.8.2." + user.User.Value;
+                    eventName = @"Local\Tandem.Web.0.8.3." + user.User.Value;
 #endif
                 bool first;
                 using (var wake = new EventWaitHandle(false, EventResetMode.AutoReset, eventName, out first)) {

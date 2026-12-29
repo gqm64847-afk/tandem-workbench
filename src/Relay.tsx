@@ -1,3 +1,4 @@
+import { macDesktop } from './desktop'
 import { needsContinuation } from './agy-context'
 import { options, useOptions } from './customize'
 import { ConversationPicker, MultipleTargets, type Destination } from './RelayTargets'
@@ -831,11 +832,11 @@ export function RelayDialog({ ws, actions, seed, channels, close, finish }: Dial
                 className="send-relay"
                 disabled={!canSend}
                 onClick={() => void submit(false)}
-                title="Ctrl + Enter"
+                title={macDesktop?'⌘ + Enter':'Ctrl + Enter'}
               >
                 {busy ? <span className="spin" /> : <PaperPlaneTilt size={16} />}
                 {batch ? '分别发送 · ' + routes.length : '发送给 ' + short[to]}
-                <kbd>Ctrl ↵</kbd>
+                <kbd>{macDesktop?'⌘':'Ctrl'} ↵</kbd>
               </button>
             )}
           </div>
