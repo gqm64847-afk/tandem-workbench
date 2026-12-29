@@ -1,0 +1,49 @@
+.feed .more-page {
+  align-self: center;
+  min-height: 34px;
+  padding: 4px 12px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  color: var(--sub);
+  font-size: 12px;
+  gap: 7px;
+}
+.more-page span {
+  color: var(--dim);
+  font-variant-numeric: tabular-nums;
+}
+
+.feed .find-result {
+  outline: 2px solid var(--agent);
+  outline-offset: 5px;
+}
+.feed .search-arrival {
+  outline: 1.5px solid var(--agent);
+  outline-offset: 5px;
+  border-radius: 8px;
+  background: var(--tint);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .feed .search-arrival {
+    animation: arrival 2.1s ease-out forwards;
+  }
+  @keyframes arrival {
+    0%,
+    50% {
+      outline-color: var(--agent);
+    }
+    100% {
+      outline-color: transparent;
+      background: transparent;
+    }
+  }
+}
+::highlight(arrival-codex),
+::highlight(arrival-claude),
+::highlight(arrival-agy),
+::highlight(arrival-dsh),
+::highlight(arrival-extension),
+::highlight(arrival-muse) {
+  background: #ffd859;
+  color: #121212;
+}

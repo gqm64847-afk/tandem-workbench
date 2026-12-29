@@ -1,0 +1,246 @@
+.artifact {
+  display: block;
+  width: 100%;
+  background: var(--source);
+  border: 1px solid var(--line);
+  overflow: hidden;
+  margin-top: 16px;
+  border-radius: 11px;
+  text-align: left;
+  --art-height: clamp(210px, 26.8dvh, 290px);
+}
+.artifact-head {
+  display: flex;
+  height: 37px;
+  padding: 0 10px 0 15px;
+  align-items: center;
+  gap: 9px;
+  background: color-mix(in srgb, var(--high) 62%, var(--source));
+  color: var(--sub);
+  font: 12px var(--mono);
+  border-bottom: 1px solid var(--line);
+}
+.artifact-head .icon-btn,
+.artifact-head svg:last-child {
+  margin-left: auto;
+}
+.artifact-head .icon-btn svg {
+  margin: auto;
+}
+.artifact-head > svg {
+  color: var(--dim);
+}
+.ts {
+  display: inline-block;
+  font: 700 11px var(--ui);
+  color: var(--blue);
+}
+.browser .artifact-head {
+  padding-right: 17px;
+}
+.browser:hover:not(:disabled) {
+  border-color: var(--line2);
+}
+.browser:active:not(:disabled) {
+  transform: scale(0.995);
+}
+.code-scroll {
+  font: 13px var(--mono);
+  line-height: calc((var(--art-height) - 24px) / 11);
+  height: var(--art-height);
+  padding-block: 12px;
+  color: var(--body);
+  overflow: auto;
+  outline-offset: -2px;
+}
+.code-line {
+  display: flex;
+  white-space: pre;
+}
+.code-line code {
+  font: inherit;
+  padding-right: 12px;
+}
+.number {
+  flex: none;
+  min-width: 42px;
+  text-align: right;
+  padding-right: 15px;
+  user-select: none;
+  color: var(--dim);
+  font-size: 12px;
+}
+.kw {
+  color: #c49aff;
+}
+.func {
+  color: #8cb6ff;
+}
+.type {
+  color: #71d3b9;
+}
+.prop {
+  color: #9bceff;
+}
+.obj {
+  color: #e4b48a;
+}
+[data-theme='light'] .kw {
+  color: #8c36bc;
+}
+[data-theme='light'] .func {
+  color: #2359bf;
+}
+[data-theme='light'] .type {
+  color: #007561;
+}
+[data-theme='light'] .prop {
+  color: #21539b;
+}
+[data-theme='light'] .obj {
+  color: #984102;
+}
+.preview {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  position: relative;
+  background: #fcfbff;
+  container-type: inline-size;
+  width: 100%;
+  text-align: left;
+  isolation: isolate;
+}
+.artifact .preview {
+  height: var(--art-height);
+}
+.wide .preview {
+  aspect-ratio: 2;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.art {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+.art > svg {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+.aurora {
+  position: absolute;
+  left: 7.5%;
+  top: 6.8%;
+  font-weight: 600;
+  font-size: min(3.12cqw, 3.4dvh);
+  line-height: 1.25;
+  display: flex;
+  align-items: center;
+  gap: 0.9cqw;
+  color: #fff;
+  letter-spacing: -0.03em;
+}
+.aurora svg {
+  width: 1.05em;
+}
+.mock-screen {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  container-type: size;
+  font-family: var(--ui);
+  color: #1c1b2e;
+}
+.mock-form {
+  width: 73%;
+  font-size: min(4.1cqw, 4.15cqh);
+  line-height: 1.4;
+}
+.mock-title {
+  font-size: 1.8em;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+.mock-sub {
+  margin: 0.5em 0 1.9em;
+  color: #767489;
+}
+.mock-field,
+.mock-submit {
+  border: 1px solid #dcdce7;
+  border-radius: 0.55em;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 1em;
+  height: 3.12em;
+  margin-bottom: 1em;
+  color: #888699;
+  background: white;
+}
+.mock-field svg {
+  width: 1.3em;
+  height: 1.3em;
+}
+.mock-submit {
+  background: #7451eb;
+  color: white;
+  justify-content: center;
+  border-color: #7451eb;
+  font-weight: 600;
+  margin: 1.5em 0 1.25em;
+}
+.mock-register {
+  font-size: 0.92em;
+  text-align: center;
+  color: #75738a;
+}
+.mock-register span {
+  color: #6540da;
+}
+@container (max-width:505px) {
+  .code-scroll {
+    font-size: 12px;
+  }
+  .number {
+    min-width: 33px;
+    padding-right: 11px;
+  }
+}
+@container (max-width:440px) {
+  .artifact {
+    --art-height: 205px;
+  }
+  .code-line {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  .code-scroll {
+    height: auto;
+    min-height: var(--art-height);
+  }
+}
+@media (max-height: 800px) {
+  .artifact {
+    margin-top: 12px;
+    --art-height: 204px;
+  }
+  .artifact-head {
+    height: 34px;
+  }
+}
+@media (max-width: 855px) {
+  .artifact-head {
+    height: 44px;
+  }
+  .artifact {
+    --art-height: 204px;
+    margin-top: 12px;
+  }
+  .browser .preview {
+    height: auto;
+    aspect-ratio: 1.8;
+  }
+}

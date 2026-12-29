@@ -1,0 +1,176 @@
+.agy-history-kind {
+  flex: none;
+  color: var(--dim);
+}
+.history-row.selected .agy-history-kind {
+  color: var(--agent);
+}
+.agy-origin,
+.agy-caption,
+.agy-import {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--dim);
+  font-size: 12px;
+  line-height: 1.5;
+  min-width: 0;
+}
+.agy-origin {
+  padding: 0 5px 6px;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+.agy-origin > svg {
+  color: var(--agent);
+  flex: none;
+}
+.agy-origin > span {
+  padding-right: 4px;
+}
+.agy-origin button,
+.agy-caption button,
+.agy-import button {
+  color: var(--ink);
+  padding: 4px 7px;
+  border-radius: 7px;
+  gap: 4px;
+  min-width: 0;
+  min-height: 26px;
+  max-width: 100%;
+  font-size: 12px;
+  white-space: nowrap;
+}
+.agy-origin button {
+  color: var(--agent);
+}
+.agy-origin .agy-go {
+  margin-left: auto;
+  color: var(--body);
+}
+.agy-origin button:hover {
+  background: var(--tint);
+}
+.agy-origin button svg {
+  flex: none;
+}
+.agy-origin[aria-label='续聊来源'] button {
+  flex: 0 1 auto;
+  max-width: calc(100% - 88px);
+}
+dialog.compact-dialog.agy-dialog {
+  width: min(552px, 94vw);
+  max-height: min(94dvh, 860px);
+}
+.agy-dialog p {
+  font-size: 13px;
+  line-height: 1.65;
+  margin: 12px 0;
+}
+.agy-dialog .compact-pick {
+  margin: 13px 0 6px;
+}
+.agy-caption {
+  margin: 10px 0 6px;
+  min-height: 24px;
+  flex-wrap: wrap;
+}
+.agy-caption label {
+  color: var(--body);
+  font-weight: 500;
+  margin-right: auto;
+}
+.agy-caption button {
+  color: var(--blue);
+}
+dialog.agy-dialog textarea {
+  display: block;
+  height: clamp(110px, 25dvh, 226px);
+  max-height: 42dvh;
+  font-size: 13px;
+  padding: 11px 13px;
+  line-height: 1.67;
+  overflow-wrap: anywhere;
+  scrollbar-gutter: stable;
+}
+.agy-dialog textarea:focus {
+  outline: 1px solid var(--line2);
+  outline-offset: 2px;
+}
+.agy-dialog textarea.agy-next {
+  height: 76px;
+  min-height: 58px;
+  font-size: 14px;
+  background: var(--input);
+}
+.agy-dialog .compact-actions {
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 17px;
+}
+.agy-dialog .compact-actions button {
+  gap: 6px;
+  min-height: 35px;
+}
+.agy-dialog .compact-actions .agy-terminal {
+  margin-right: auto;
+  padding-inline: 6px;
+  color: var(--sub);
+}
+.agy-dialog .compact-error {
+  margin-top: 10px;
+}
+.agy-import {
+  padding: 9px 17px;
+  background: var(--high);
+  color: var(--body);
+  gap: 15px;
+  justify-content: space-between;
+}
+.agy-import code {
+  font: 500 12px var(--mono);
+  color: var(--blue);
+}
+.agy-import button {
+  flex: none;
+  border: 1px solid var(--line2);
+}
+@media (max-width: 520px) {
+  dialog.compact-dialog.agy-dialog {
+    padding: 16px 14px;
+    max-height: 94dvh;
+  }
+  .agy-dialog .compact-actions button {
+    padding-inline: 8px;
+    font-size: 12px;
+  }
+  .agy-dialog .compact-pick button {
+    font-size: 12px;
+    padding-inline: 3px;
+  }
+  .agy-dialog .compact-actions {
+    gap: 3px;
+  }
+  dialog.agy-dialog textarea {
+    height: 21dvh;
+  }
+  .agy-import {
+    align-items: flex-start;
+    gap: 4px;
+    flex-direction: column;
+  }
+}
+@media (max-height: 650px) {
+  .agy-dialog .compact-actions {
+    margin-top: 10px;
+  }
+  dialog.agy-dialog textarea {
+    height: 106px;
+  }
+  .agy-dialog p {
+    margin: 6px 0;
+  }
+  .agy-dialog .modal-heading {
+    margin-bottom: 8px;
+  }
+}

@@ -1,0 +1,490 @@
+.app {
+  display: flex;
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  --bar: 68px;
+  --gutter: 16px;
+  --side-pad: 14px;
+}
+aside,
+main {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+aside {
+  width: clamp(228px, 18.1vw, 284px);
+  background: var(--side);
+  border-right: 1px solid var(--line);
+  flex-shrink: 0;
+}
+.sidebar-head,
+.brand,
+.sidebar-footer,
+.side-label,
+.topbar,
+.current,
+.branch,
+.top-tools,
+.toggle,
+.switch-agent {
+  display: flex;
+  align-items: center;
+}
+.sidebar-head,
+.topbar {
+  height: var(--bar);
+  flex-shrink: 0;
+}
+.sidebar-head {
+  padding: 0 var(--side-pad) 0 calc(var(--side-pad) + 6px);
+  justify-content: space-between;
+}
+.brand {
+  gap: 10px;
+  font-size: 21px;
+  font-weight: 600;
+  letter-spacing: -0.7px;
+  color: var(--ink);
+}
+.quick,
+nav {
+  padding: 0 var(--side-pad);
+}
+.side-item {
+  width: 100%;
+  height: 39px;
+  gap: 11px;
+  justify-content: flex-start;
+  padding: 0 11px;
+  font-size: 14px;
+  font-weight: 400;
+  border-radius: 9px;
+}
+.side-item kbd,
+.side-item small {
+  margin-left: auto;
+  white-space: nowrap;
+}
+.side-item svg {
+  color: var(--sub);
+}
+.new {
+  background: var(--primary);
+  color: var(--action);
+  font-weight: 600;
+  height: 40px;
+  padding-right: 9px;
+}
+.new:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--primary), var(--action) 10%);
+  color: var(--action);
+}
+.new svg {
+  color: inherit;
+}
+.new kbd {
+  color: inherit;
+  background: transparent;
+  border-color: color-mix(in srgb, currentColor 21%, transparent);
+}
+.search {
+  margin-top: 8px;
+  color: var(--sub);
+  padding-right: 9px;
+}
+nav {
+  flex: 1;
+  overflow: auto;
+  scrollbar-width: none;
+  padding-bottom: 20px;
+}
+.side-label {
+  justify-content: space-between;
+  padding: 0 2px 0 11px;
+  height: 35px;
+  margin: 19px 0 5px;
+}
+.side-label h2 {
+  color: var(--dim);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.045em;
+}
+.side-label .icon-btn {
+  width: 30px;
+  height: 30px;
+}
+.project {
+  font-size: 14px;
+  color: var(--sub);
+  font-weight: 500;
+}
+.project[aria-pressed='true'],
+.project[aria-pressed='true']:hover:not(:disabled) {
+  background: var(--active);
+  color: var(--accent);
+}
+.project[aria-pressed='true'] svg,
+.project[aria-pressed='true'] small {
+  color: inherit;
+}
+.project small {
+  font-weight: 400;
+  min-width: 14px;
+  text-align: center;
+}
+.recent .side-label {
+  margin-top: 22px;
+}
+.history-row {
+  display: flex;
+  position: relative;
+  align-items: center;
+  border-radius: 8px;
+}
+.history-row + .history-row,
+.project + .project {
+  margin-top: 2px;
+}
+.history {
+  font-size: 13px;
+  color: var(--sub);
+  gap: 10px;
+  height: 39px;
+}
+.history .spin {
+  margin-left: auto;
+}
+.selected {
+  background: var(--tint);
+}
+.selected .history {
+  color: var(--ink);
+}
+.history-row .row-menu {
+  position: absolute;
+  right: 3px;
+  opacity: 0;
+}
+.history-row:is(:hover, :focus-within, :has([aria-expanded='true'])) .row-menu {
+  opacity: 1;
+}
+.history-row:is(:hover, :focus-within, :has([aria-expanded='true'])) :is(small, .spin) {
+  visibility: hidden;
+}
+.sidebar-footer {
+  padding: 12px var(--side-pad);
+  border-top: 1px solid var(--line);
+  gap: 6px;
+}
+.settings {
+  flex: 1;
+}
+.settings small {
+  padding: 0 4px;
+  color: var(--dim);
+}
+main {
+  flex: 1;
+  min-width: 0;
+}
+.topbar {
+  padding: 0 calc(var(--gutter) + 4px) 0 var(--gutter);
+  gap: 8px;
+}
+.current {
+  min-width: 0;
+  gap: 11px;
+}
+.current-project {
+  min-width: 0;
+  flex-shrink: 1;
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 600;
+  gap: 10px;
+  height: 35px;
+  padding: 0 7px;
+}
+.current-project svg {
+  color: var(--sub);
+}
+.branch {
+  gap: 6px;
+  border-left: 1px solid var(--line2);
+  height: 17px;
+  padding-left: 17px;
+  font: 13px var(--mono);
+  color: var(--dim);
+}
+.top-tools {
+  gap: 17px;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+.change-btn {
+  height: 33px;
+  font-size: 13px;
+  gap: 7px;
+  padding: 0 7px;
+  color: var(--sub);
+}
+.change-btn b {
+  font-size: 12px;
+  background: var(--hover);
+  padding: 0 6px;
+  font-weight: 500;
+  border-radius: 5px;
+}
+.toggle {
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 3px;
+  background: var(--side);
+  gap: 3px;
+}
+.toggle button {
+  height: 27px;
+  font-size: 13px;
+  color: var(--dim);
+  gap: 7px;
+  border-radius: 6px;
+  padding: 0 11px;
+}
+.toggle button[aria-pressed='true'] {
+  background: var(--line2);
+  box-shadow: 0 1px 3px #0002;
+  color: var(--ink);
+  font-weight: 500;
+}
+[data-theme='light'] .toggle button[aria-pressed='true'] {
+  background: var(--active);
+  color: var(--accent);
+}
+.switch-agent {
+  gap: 8px;
+  margin: 0 var(--gutter) 10px;
+}
+.switch-agent button {
+  gap: 8px;
+  padding: 6px 12px;
+  color: var(--dim);
+  font-weight: 500;
+}
+.switch-agent button[aria-pressed='true'] {
+  background: var(--tint);
+  color: var(--ink);
+}
+.panes {
+  display: flex;
+  --gap: 14px;
+  margin: 0 var(--gutter) var(--gutter);
+  flex: 1;
+  min-height: 0;
+}
+.panes:not(.solo) > .pane:first-child {
+  flex-grow: var(--ratio, 50);
+}
+.panes:not(.solo) > .pane:last-child {
+  flex-grow: calc(100 - var(--ratio, 50));
+}
+.divider {
+  position: relative;
+  cursor: col-resize;
+  flex: 0 0 var(--gap);
+  touch-action: none;
+  outline-offset: -3px;
+  border-radius: 6px;
+}
+.divider::after {
+  content: '';
+  position: absolute;
+  top: calc(50% - 15px);
+  left: calc(50% - 1.5px);
+  width: 3px;
+  height: 30px;
+  border-radius: 5px;
+  background: var(--line2);
+  transition:
+    background var(--ease),
+    transform var(--ease);
+}
+.divider:is(:hover, :focus-visible, .dragging)::after {
+  background: var(--accent);
+  transform: scaleY(1.4);
+}
+.panes:has(.dragging) {
+  user-select: none;
+}
+.scrim,
+.drawer {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+}
+.drawer {
+  z-index: 11;
+  width: min(300px, 88vw);
+}
+@media (min-width: 1600px) {
+  .app {
+    --bar: 74px;
+    --gutter: 20px;
+    --side-pad: 17px;
+  }
+  .panes {
+    --gap: 18px;
+  }
+  .history {
+    font-size: 14px;
+    height: 43px;
+  }
+}
+@media (max-width: 1280px) {
+  .app {
+    --bar: 60px;
+    --gutter: 12px;
+    --side-pad: 11px;
+  }
+  .panes {
+    --gap: 12px;
+  }
+  .history {
+    gap: 7px;
+    padding-inline: 8px;
+  }
+}
+@media (max-width: 855px) {
+  .app {
+    --bar: 56px;
+    --gutter: 10px;
+  }
+  .topbar {
+    gap: 4px;
+    padding-right: 12px;
+  }
+  .top-tools {
+    gap: 4px;
+  }
+  .current {
+    gap: 4px;
+  }
+  .branch {
+    padding-left: 11px;
+  }
+  .show-side,
+  .change-btn,
+  .current-project,
+  .drawer .icon-btn,
+  .drawer .side-item,
+  .toggle button {
+    min-height: 44px;
+  }
+  .show-side,
+  .drawer .icon-btn {
+    min-width: 44px;
+  }
+  .switch-agent {
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+  .switch-agent button {
+    flex: 1;
+    min-height: 44px;
+  }
+  .panes {
+    margin-bottom: max(var(--gutter), env(safe-area-inset-bottom));
+  }
+  .drawer .side-label {
+    height: 44px;
+  }
+  .quick kbd {
+    display: none;
+  }
+  .drawer {
+    overflow: auto;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .drawer nav {
+    overflow: visible;
+  }
+  .history-row small {
+    display: none;
+  }
+  .history-row .row-menu {
+    opacity: 1;
+  }
+  .drawer .history {
+    padding-right: 46px;
+  }
+}
+@media (max-width: 500px) {
+  .current-project {
+    gap: 6px;
+    font-size: 15px;
+  }
+  .current-project svg:first-child,
+  .change-btn span {
+    display: none;
+  }
+  .branch {
+    font-size: 12px;
+    gap: 4px;
+  }
+}
+@media (max-width: 350px) {
+  .branch {
+    display: none;
+  }
+}
+@media (pointer: coarse) and (min-width: 856px) {
+  .panes {
+    --gap: 24px;
+  }
+  .divider::after {
+    width: 4px;
+    height: 44px;
+  }
+}
+@media (max-height: 730px) {
+  .app {
+    --bar: 55px;
+  }
+  .sidebar-footer {
+    padding-block: 6px;
+  }
+  .side-label,
+  .recent .side-label {
+    margin: 9px 0 1px;
+  }
+  .history,
+  .project {
+    height: 34px;
+  }
+}
+@media (max-height: 500px) and (max-width: 855px) {
+  .app {
+    --bar: 48px;
+  }
+  .switch-agent {
+    position: absolute;
+    top: 2px;
+    right: 50%;
+    transform: translateX(50%);
+    white-space: nowrap;
+    width: max-content;
+  }
+  .switch-agent button {
+    flex: auto;
+    padding: 0 8px;
+  }
+  .branch,
+  .current-project {
+    display: none;
+  }
+  .change-btn span {
+    display: none;
+  }
+}

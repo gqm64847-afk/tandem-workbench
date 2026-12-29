@@ -1,0 +1,603 @@
+/* Command palette shares the active pane's colors and scales with the composer. */
+.composer .command-open span {
+  display: grid;
+  place-items: center;
+  border: 1.35px solid currentColor;
+  border-radius: 5px;
+  width: 17px;
+  height: 17px;
+  font: 600 12px/1 var(--mono);
+  padding-bottom: 1px;
+}
+.composer .command-open.selected {
+  background: var(--hover);
+  color: var(--agent);
+}
+.command-pop {
+  position: absolute;
+  left: -1px;
+  bottom: calc(100% + 9px);
+  width: min(540px, calc(100% + 2px));
+  display: flex;
+  flex-direction: column;
+  max-height: min(475px, 56dvh);
+  border: 1px solid var(--line2);
+  border-radius: 15px;
+  background: var(--panel);
+  box-shadow:
+    0 12px 40px #0003,
+    0 1px 7px #0002;
+  z-index: 14;
+  isolation: isolate;
+  overflow: hidden;
+  animation: in 145ms ease-out;
+}
+.command-pop
+  :is(.command-top, .command-tabs, .command-foot, .command-name, .command-figure, .command-foot span),
+.command-query,
+.command-running,
+.compact-owner,
+.compact-actions,
+.compact-pick,
+.compact-progress {
+  display: flex;
+  align-items: center;
+}
+.command-top {
+  gap: 12px;
+  padding: 9px 10px 8px 15px;
+  border-bottom: 1px solid var(--line);
+  flex: none;
+}
+.command-top .icon-btn {
+  width: 26px;
+  height: 26px;
+  min-width: 0;
+  color: var(--dim);
+  padding: 0;
+  margin-left: -6px;
+}
+.command-spacer,
+.console-spacer {
+  flex: 1;
+}
+.command-tabs {
+  gap: 3px;
+}
+.command-tabs button {
+  font-size: 12px;
+  padding: 4px 11px;
+  border-radius: 7px;
+  color: var(--sub);
+}
+.command-tabs button[aria-pressed='true'] {
+  color: var(--ink);
+  background: var(--active);
+  font-weight: 600;
+}
+.command-query {
+  gap: 9px;
+  margin: 10px 10px 3px;
+  min-height: 35px;
+  border: 1px solid var(--line2);
+  padding: 0 9px;
+  border-radius: 9px;
+  color: var(--dim);
+  background: var(--source);
+}
+.command-query:focus-within {
+  border-color: var(--agent);
+}
+.command-query input {
+  min-width: 0;
+  flex: 1;
+  padding: 4px 0;
+  outline: none;
+  color: var(--ink);
+  font-size: 13px;
+}
+.command-query small {
+  font-size: 11px;
+}
+.command-list {
+  position: relative;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 6px;
+}
+.command-list:empty {
+  display: none;
+}
+.command-list > button {
+  width: 100%;
+  text-align: left;
+  justify-content: flex-start;
+  gap: 11px;
+  padding: 7px 11px 7px 8px;
+  min-height: 54px;
+  border-radius: 9px;
+  color: var(--ink);
+}
+.command-list > button:hover:not(:disabled) {
+  background: transparent;
+}
+.command-list > button[aria-selected='true'],
+.command-list > button[aria-selected='true']:hover {
+  background: var(--hover);
+}
+.command-figure {
+  width: 31px;
+  height: 31px;
+  flex-shrink: 0;
+  justify-content: center;
+  border-radius: 9px;
+  background: var(--high);
+  border: 1px solid var(--line);
+  color: var(--sub);
+}
+.command-list > [aria-selected='true'] .command-figure {
+  background: var(--input);
+  color: var(--agent);
+  border-color: var(--line2);
+}
+.command-line {
+  min-width: 0;
+  flex: 1;
+}
+.command-name {
+  gap: 9px;
+}
+.command-name b {
+  font: 500 13px/1.5 var(--mono);
+  color: var(--ink);
+}
+.command-name em {
+  font-style: normal;
+  font-size: 12px;
+  white-space: nowrap;
+  color: var(--body);
+}
+.command-name small {
+  color: var(--dim);
+  font-size: 11px;
+  margin-left: auto;
+  max-width: 32%;
+}
+.command-hint {
+  display: block;
+  color: var(--dim);
+  font-size: 12px;
+  line-height: 1.55;
+  white-space: nowrap;
+  margin-top: 1px;
+}
+.command-return {
+  visibility: hidden;
+  color: var(--sub);
+}
+.command-list [aria-selected='true'] .command-return {
+  visibility: visible;
+}
+.command-empty {
+  min-height: 74px;
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  color: var(--dim);
+  font-size: 13px;
+}
+.command-foot {
+  border-top: 1px solid var(--line);
+  font-size: 11px;
+  padding: 7px 13px;
+  gap: 12px;
+  color: var(--dim);
+}
+.command-foot span {
+  gap: 5px;
+}
+.command-foot kbd {
+  border: 1px solid var(--line2);
+  padding: 1px 4px;
+  border-radius: 4px;
+  font: 11px/1.3 var(--mono);
+  min-width: 19px;
+  text-align: center;
+}
+.command-foot button {
+  color: var(--body);
+  font-size: 12px;
+  margin-left: auto;
+  gap: 4px;
+  padding: 3px 5px;
+}
+.command-note {
+  margin: 0;
+  padding: 5px 16px 10px;
+  color: var(--dim);
+  font-size: 12px;
+}
+.command-running {
+  padding: 3px 8px 9px;
+  font-size: 12px;
+  gap: 7px;
+  color: var(--dim);
+}
+.command-running button {
+  margin-left: auto;
+  color: var(--agent);
+}
+@container (max-width:475px) {
+  .command-top {
+    gap: 9px;
+    padding: 7px 7px 7px 12px;
+  }
+  .command-tabs button {
+    padding: 4px 8px;
+  }
+  .command-foot {
+    gap: 9px;
+    padding-inline: 9px;
+  }
+  .command-foot span:nth-child(3) {
+    display: none;
+  }
+  .command-list > button {
+    gap: 8px;
+    padding-inline: 7px;
+  }
+  .composer-row .command-open {
+    width: 26px;
+  }
+}
+@container (max-width:380px) {
+  .command-top .agent-logo {
+    display: none;
+  }
+  .command-tabs button {
+    padding-inline: 6px;
+  }
+  .command-return {
+    display: none;
+  }
+  .command-foot span:nth-child(2) {
+    display: none;
+  }
+  .composer-row {
+    gap: 0;
+  }
+  .composer-row .icon-btn:not(.send) {
+    min-width: 22px;
+    width: 25px;
+  }
+  .composer-row .model {
+    padding: 0 3px;
+    gap: 3px;
+  }
+}
+@media (max-height: 620px) {
+  .command-pop {
+    max-height: 48dvh;
+  }
+  .command-foot {
+    display: none;
+  }
+  .command-list > button {
+    min-height: 45px;
+    padding-block: 4px;
+  }
+}
+dialog.compact-dialog {
+  width: min(500px, 94vw);
+  padding: 23px;
+}
+.compact-owner {
+  gap: 9px;
+  color: var(--ink);
+  font-size: 13px;
+}
+.compact-owner b {
+  white-space: nowrap;
+}
+.compact-owner span.truncate {
+  color: var(--dim);
+}
+.compact-dialog p {
+  font-size: 14px;
+  color: var(--sub);
+  line-height: 1.8;
+  margin: 14px 0;
+}
+.compact-pick {
+  margin-top: 18px;
+  padding: 4px;
+  gap: 4px;
+  background: var(--source);
+  border-radius: 11px;
+  border: 1px solid var(--line);
+}
+.compact-pick button {
+  flex: 1;
+  font-size: 13px;
+  gap: 7px;
+  height: 34px;
+  color: var(--dim);
+}
+.compact-pick button[aria-pressed='true'] {
+  color: var(--ink);
+  background: var(--active);
+}
+.compact-dialog textarea {
+  width: 100%;
+  height: clamp(140px, 35dvh, 305px);
+  resize: vertical;
+  color: var(--body);
+  font-size: 14px;
+  line-height: 1.65;
+  background: var(--source);
+  border: 1px solid var(--line2);
+  padding: 10px;
+  border-radius: 9px;
+}
+.compact-dialog small,
+.compact-progress {
+  color: var(--sub);
+  gap: 9px;
+  font-size: 12px;
+}
+.compact-actions {
+  justify-content: flex-end;
+  gap: 11px;
+  margin-top: 21px;
+}
+.compact-actions button {
+  padding: 8px 14px;
+  font-size: 13px;
+}
+.compact-actions .primary {
+  color: var(--action);
+  background: var(--primary);
+  font-weight: 600;
+}
+.compact-error {
+  display: grid;
+  gap: 6px;
+  justify-items: start;
+  color: var(--red);
+  font-size: 13px;
+}
+.compact-error button {
+  gap: 6px;
+  padding: 5px 8px;
+  background: var(--hover);
+  color: var(--ink);
+}
+.chat-image .broken button {
+  color: var(--body);
+  padding: 3px 7px;
+  background: var(--high);
+  border: 1px solid var(--line2);
+  white-space: nowrap;
+}
+dialog.console-dialog {
+  width: min(1280px, 94vw);
+  max-width: 100vw;
+  max-height: 100dvh;
+  height: min(860px, 90dvh);
+  padding: 0;
+  overflow: hidden;
+  border-radius: 16px;
+  background: var(--panel);
+  color: var(--ink);
+}
+.console-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+.console-dialog.expanded {
+  height: 100dvh;
+  width: 100vw;
+  border-radius: 0;
+  border: 0;
+}
+.console-top,
+.console-tabs,
+.console-foot,
+.console-identity,
+.console-presets,
+.console-confirm {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.console-top {
+  padding: 7px 10px;
+  border-bottom: 1px solid var(--line);
+}
+.console-tabs {
+  flex: 1;
+  min-width: 0;
+  overflow: auto;
+}
+.console-tabs > button {
+  min-height: 34px;
+  padding: 0 11px;
+  gap: 8px;
+  max-width: 260px;
+  white-space: nowrap;
+  font-size: 13px;
+}
+.console-tabs > button[aria-selected='true'] {
+  background: var(--hover);
+}
+.console-tabs .truncate {
+  max-width: 115px;
+  font-size: 12px;
+  color: var(--dim);
+}
+.console-identity {
+  gap: 9px;
+  padding: 8px 17px;
+  font-size: 12px;
+  color: var(--sub);
+}
+.console-identity strong {
+  white-space: nowrap;
+  color: var(--ink);
+  font-weight: 500;
+}
+.console-status {
+  margin-left: auto;
+  white-space: nowrap;
+  color: var(--dim);
+}
+.console-screen:not([hidden]) {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  flex-direction: column;
+}
+.console-body {
+  min-height: 0;
+  flex: 1;
+  background: #101010;
+  padding: 12px 5px 10px 16px;
+  overflow: hidden;
+  color-scheme: dark;
+}
+.console-body .xterm {
+  height: 100%;
+  font-variant-ligatures: none;
+}
+.console-foot {
+  padding: 6px 12px;
+  min-height: 44px;
+  color: var(--sub);
+  font-size: 12px;
+  gap: 3px;
+}
+.console-foot .icon-btn {
+  width: 27px;
+  height: 27px;
+}
+.console-presets {
+  gap: 8px;
+  min-width: 0;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+.console-presets button {
+  font: 12px var(--mono);
+  border: 1px solid var(--line2);
+  border-radius: 6px;
+  min-width: 25px;
+  height: 25px;
+  padding: 0 6px;
+}
+.console-confirm {
+  padding: 12px 18px;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+}
+.console-confirm span {
+  margin-right: auto;
+}
+.console-confirm button {
+  padding: 5px 10px;
+}
+.console-confirm .danger {
+  color: var(--red);
+  background: var(--high);
+}
+.console-trigger b {
+  font-size: 11px;
+}
+@media (max-width: 690px) {
+  .console-status,
+  .console-tabs .truncate {
+    display: none;
+  }
+  .console-top {
+    gap: 2px;
+  }
+  .console-dialog .console-body {
+    padding-inline: 7px 2px;
+  }
+  .console-presets {
+    gap: 4px;
+  }
+}
+
+.authorize-card {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--line2);
+  border-radius: 12px;
+  padding: 7px 11px;
+  font-size: 13px;
+  background: var(--input);
+  margin: 0 0 9px;
+}
+.authorize-card > svg {
+  color: var(--agent);
+}
+.authorize-card > .truncate {
+  flex: 1;
+  color: var(--ink);
+}
+.authorize-card button {
+  padding: 4px 9px;
+  font-size: 12px;
+}
+.authorize-card small {
+  color: var(--red);
+}
+.authorize-more {
+  color: var(--agent);
+  background: var(--tint);
+}
+dialog.authorize-dialog {
+  width: min(620px, 92vw);
+  padding: 24px;
+}
+.authorize-summary {
+  display: grid;
+  gap: 6px;
+  margin: 16px 0 9px;
+  overflow-wrap: anywhere;
+}
+.authorize-summary strong {
+  font-family: var(--mono);
+  font-weight: 500;
+}
+.authorize-summary small,
+.authorize-dialog p {
+  font-size: 12px;
+  color: var(--sub);
+}
+.authorize-dialog pre {
+  padding: 15px;
+  border-radius: 10px;
+  background: var(--source);
+  border: 1px solid var(--line);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font: 13px/1.65 var(--mono);
+  max-height: 40dvh;
+  overflow: auto;
+  user-select: text;
+}
+
+.command-pop .command-note.help {
+  padding-block: 8px;
+  margin-top: 5px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .command-pop {
+    animation: none;
+  }
+}
